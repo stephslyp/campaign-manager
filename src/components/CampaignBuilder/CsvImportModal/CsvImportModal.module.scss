@@ -1,0 +1,650 @@
+@use '../../../styles/variables' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: $bg-overlay;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: $bg-primary;
+  border-radius: $radius-lg;
+  width: 560px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: $shadow-lg;
+  position: relative;
+}
+
+// ─── Resize handles ──────────────────────────────────────────
+.resizeHandle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 10;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 32px;
+    border-radius: 2px;
+    background: transparent;
+    transition: background 0.15s;
+  }
+
+  &:hover::after {
+    background: $border-medium;
+  }
+}
+
+.resizeLeft {
+  left: -3px;
+
+  &::after {
+    left: 1px;
+  }
+}
+
+.resizeRight {
+  right: -3px;
+
+  &::after {
+    right: 1px;
+  }
+}
+
+// ─── Header ──────────────────────────────────────────────────
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: $size-md $size-md $size-sm;
+}
+
+.modalTitle {
+  font-size: $font-lg;
+  font-weight: $weight-bold;
+  color: $content-primary;
+}
+
+.modalSubtitle {
+  font-size: $font-sm;
+  color: $content-secondary;
+  margin-top: 2px;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: $content-tertiary;
+  padding: $size-xxxs;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color $transition-fast;
+  flex-shrink: 0;
+
+  &:hover {
+    color: $content-primary;
+  }
+}
+
+// ─── Upload step ─────────────────────────────────────────────
+.uploadStep {
+  padding: 0 $size-md $size-md;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: $size-page;
+}
+
+.sectionLabel {
+  font-size: $font-sm;
+  font-weight: $weight-semibold;
+  color: $content-primary;
+}
+
+.sectionDesc {
+  font-size: $font-xs;
+  color: $content-secondary;
+  margin-top: 2px;
+}
+
+// ─── Template section ────────────────────────────────────────
+.templateSection {
+  background: $bg-secondary;
+  border-radius: $radius-md;
+  padding: $size-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $size-xs;
+}
+
+.templateHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $size-sm;
+}
+
+.templateBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: $size-xxs;
+  padding: $size-xxs $size-sm;
+  background: $bg-primary;
+  border: 1px solid $border-medium;
+  border-radius: $radius-md;
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  color: $content-primary;
+  cursor: pointer;
+  transition: all $transition-fast;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &:hover {
+    border-color: $accent;
+    color: $accent;
+  }
+}
+
+.exampleTable {
+  overflow-x: auto;
+  border-radius: $radius-sm;
+  border: 1px solid $border-light;
+  background: $bg-primary;
+
+  table {
+    width: 100%;
+    font-size: $font-xs;
+    border-collapse: collapse;
+    white-space: nowrap;
+  }
+
+  th {
+    text-align: left;
+    font-weight: $weight-semibold;
+    color: $content-tertiary;
+    padding: $size-xxs $size-xs;
+    border-bottom: 1px solid $border-light;
+    font-size: 11px;
+  }
+
+  td {
+    padding: $size-xxs $size-xs;
+    color: $content-primary;
+    font-size: 11px;
+  }
+
+  tr:not(:last-child) td {
+    border-bottom: 1px solid $border-light;
+  }
+}
+
+.templateDisclaimer {
+  font-size: $font-xs;
+  color: $content-tertiary;
+  font-style: italic;
+  margin-top: $size-xxs;
+}
+
+// ─── Upload section ──────────────────────────────────────────
+.uploadSection {
+  display: flex;
+  flex-direction: column;
+  gap: $size-xxs;
+}
+
+.dropzone {
+  border: 2px dashed $border-medium;
+  border-radius: $radius-md;
+  padding: $size-md $size-sm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $size-xxxs;
+  cursor: pointer;
+  transition: all $transition-fast;
+  margin-top: $size-xxs;
+
+  &:hover {
+    border-color: $accent;
+    background: $accent-muted;
+  }
+}
+
+.dropzoneActive {
+  border-color: $accent;
+  background: $accent-muted;
+}
+
+.uploadIcon {
+  color: $content-tertiary;
+  margin-bottom: $size-xxxs;
+}
+
+.dropzoneText {
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  color: $content-primary;
+}
+
+.dropzoneHint {
+  font-size: $font-xs;
+  color: $content-tertiary;
+}
+
+.browseLink {
+  font-size: $font-sm;
+  color: $accent;
+  font-weight: $weight-medium;
+  text-decoration: underline;
+  margin-top: $size-xxxs;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+// ─── Progress bar ────────────────────────────────────────────
+.progressSection {
+  display: flex;
+  flex-direction: column;
+  gap: $size-xxs;
+  margin-top: $size-xxs;
+}
+
+.progressFile {
+  display: flex;
+  align-items: center;
+  gap: $size-xxs;
+}
+
+.fileIcon {
+  color: $accent;
+  flex-shrink: 0;
+}
+
+.progressInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.progressFileName {
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  color: $content-primary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progressStatus {
+  font-size: $font-xs;
+  color: $content-tertiary;
+}
+
+.progressCancel {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: $content-tertiary;
+  padding: $size-xxxs;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  &:hover {
+    color: $content-primary;
+  }
+}
+
+.progressBar {
+  height: 4px;
+  background: $bg-secondary;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: $accent;
+  border-radius: 2px;
+  transition: width 0.15s ease;
+}
+
+// ─── Divider ─────────────────────────────────────────────────
+.divider {
+  display: flex;
+  align-items: center;
+  gap: $size-xs;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: $border-light;
+  }
+}
+
+.dividerText {
+  font-size: $font-xs;
+  color: $content-tertiary;
+  white-space: nowrap;
+}
+
+// ─── Sheet import ────────────────────────────────────────────
+.sheetSection {
+  display: flex;
+  flex-direction: column;
+  gap: $size-xxs;
+}
+
+.sheetInput {
+  display: flex;
+  align-items: center;
+  border: 1px solid $border-medium;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $bg-primary;
+}
+
+.sheetPrefix {
+  font-size: $font-sm;
+  color: $content-tertiary;
+  padding: $size-xxs $size-xs;
+  background: $bg-secondary;
+  border-right: 1px solid $border-light;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.sheetUrl {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: $font-sm;
+  color: $content-primary;
+  padding: $size-xxs $size-xs;
+  background: transparent;
+  min-width: 0;
+
+  &::placeholder {
+    color: $content-tertiary;
+  }
+}
+
+.sheetBtn {
+  padding: $size-xxs $size-sm;
+  background: $accent;
+  color: $white;
+  border: none;
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background $transition-fast;
+
+  &:hover:not(:disabled) {
+    background: $accent-hover;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.sheetError {
+  font-size: $font-xs;
+  color: $negative;
+}
+
+// ─── Footer ──────────────────────────────────────────────────
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: $size-xs;
+  padding-top: $size-xs;
+  border-top: 1px solid $border-light;
+  margin-top: $size-xxs;
+}
+
+// ─── Preview step ────────────────────────────────────────────
+.previewStep {
+  padding: 0 $size-md $size-md;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: $size-sm;
+}
+
+.previewSummary {
+  display: flex;
+  align-items: center;
+  gap: $size-xs;
+}
+
+.summaryBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: $size-xxxs $size-xs;
+  background: $positive-muted;
+  color: $positive;
+  font-size: $font-sm;
+  font-weight: $weight-semibold;
+  border-radius: $radius-pill;
+}
+
+.summaryError {
+  display: inline-flex;
+  align-items: center;
+  padding: $size-xxxs $size-xs;
+  background: $negative-muted;
+  color: $negative;
+  font-size: $font-sm;
+  font-weight: $weight-semibold;
+  border-radius: $radius-pill;
+}
+
+.previewTableWrap {
+  overflow-x: auto;
+  border: 1px solid $border-light;
+  border-radius: $radius-md;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.previewTable {
+  width: 100%;
+  font-size: $font-xs;
+  border-collapse: collapse;
+  white-space: nowrap;
+
+  th {
+    text-align: left;
+    font-weight: $weight-semibold;
+    color: $content-tertiary;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: $size-xxs $size-xs;
+    background: $bg-secondary;
+    border-bottom: 1px solid $border-light;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    font-size: 11px;
+  }
+
+  td {
+    padding: $size-xxs $size-xs;
+    color: $content-primary;
+    border-bottom: 1px solid $border-light;
+  }
+
+  code {
+    background: $bg-secondary;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+}
+
+.errorRow {
+  background: rgba(220, 32, 64, 0.04);
+}
+
+.typePill {
+  display: inline-block;
+  padding: 1px 8px;
+  background: $accent-muted;
+  color: $accent;
+  border-radius: $radius-pill;
+  font-size: 11px;
+  font-weight: $weight-medium;
+}
+
+.statusOk {
+  color: $positive;
+  font-weight: $weight-medium;
+}
+
+.statusError {
+  color: $negative;
+  font-size: 11px;
+}
+
+.editHint {
+  margin-left: auto;
+  font-size: $font-xs;
+  color: $content-tertiary;
+  font-style: italic;
+}
+
+.cellInput {
+  border: none;
+  background: transparent;
+  font-size: $font-xs;
+  color: $content-primary;
+  padding: 2px 4px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 3px;
+  outline: none;
+  transition: background 0.1s;
+
+  &:hover {
+    background: $bg-secondary;
+  }
+
+  &:focus {
+    background: $bg-primary;
+    box-shadow: 0 0 0 1.5px $accent;
+  }
+}
+
+.cellSelect {
+  border: none;
+  background: transparent;
+  font-size: $font-xs;
+  color: $accent;
+  font-weight: $weight-medium;
+  padding: 2px 2px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  transition: background 0.1s;
+
+  &:hover {
+    background: $bg-secondary;
+  }
+
+  &:focus {
+    background: $bg-primary;
+    box-shadow: 0 0 0 1.5px $accent;
+  }
+}
+
+.errorHint {
+  font-size: $font-xs;
+  color: $content-tertiary;
+  line-height: 1.5;
+}
+
+// ─── Override warning ────────────────────────────────────────
+.warningBanner {
+  background: #fff8e6;
+  border-bottom: 1px solid #f0d97a;
+  padding: $size-xs $size-md;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $size-sm;
+}
+
+.warningContent {
+  display: flex;
+  align-items: center;
+  gap: $size-xxs;
+  font-size: $font-sm;
+  color: #92660a;
+}
+
+.warningIcon {
+  color: #c08b00;
+  flex-shrink: 0;
+}
+
+.warningActions {
+  display: flex;
+  gap: $size-xxs;
+  flex-shrink: 0;
+}
+
+.warningCancel {
+  background: none;
+  border: 1px solid $border-medium;
+  border-radius: $radius-sm;
+  padding: $size-xxxs $size-xs;
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  color: $content-secondary;
+  cursor: pointer;
+
+  &:hover {
+    background: $bg-secondary;
+  }
+}
+
+.warningConfirm {
+  background: #c08b00;
+  border: none;
+  border-radius: $radius-sm;
+  padding: $size-xxxs $size-xs;
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  color: white;
+  cursor: pointer;
+
+  &:hover {
+    background: #a07500;
+  }
+}

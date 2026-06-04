@@ -1,0 +1,114 @@
+@use '../../../styles/variables' as *;
+
+.container {
+  background: $bg-primary;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  padding: $size-sm $size-page;
+  display: flex;
+  flex-direction: column;
+  gap: $size-xs;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: $font-sm;
+  font-weight: $weight-semibold;
+  color: $content-primary;
+}
+
+.tierBadge {
+  font-size: $font-xs;
+  font-weight: $weight-semibold;
+  padding: 2px $size-xxs;
+  border-radius: $radius-sm;
+  text-transform: capitalize;
+
+  &.poor {
+    background: $negative-muted;
+    color: $negative;
+  }
+  &.fair {
+    background: $warning-muted;
+    color: #b8860b;
+  }
+  &.good {
+    background: rgba(#0cac8c, 0.12);
+    color: $positive;
+  }
+  &.excellent {
+    background: $positive-muted;
+    color: $positive-400;
+  }
+}
+
+.gauge {
+  display: flex;
+  gap: 3px;
+  height: 6px;
+}
+
+.gaugeSegment {
+  flex: 1;
+  border-radius: 3px;
+  background: $bg-tertiary;
+  overflow: hidden;
+  position: relative;
+}
+
+.gaugeSegmentFill {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  transform-origin: left;
+}
+
+.tips {
+  display: flex;
+  flex-direction: column;
+  gap: $size-xxxs;
+}
+
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: $size-xxs;
+  font-size: $font-xs;
+  color: $content-secondary;
+  line-height: 1.4;
+}
+
+.tipIcon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.insights {
+  display: flex;
+  flex-direction: column;
+  gap: $size-xxxs;
+  border-top: 1px solid $border-light;
+  padding-top: $size-xs;
+}
+
+.insight {
+  display: flex;
+  align-items: flex-start;
+  gap: $size-xxs;
+  font-size: $font-xs;
+  line-height: 1.4;
+}
+
+.insightIcon {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.insightText {
+  color: $content-secondary;
+}

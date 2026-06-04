@@ -1,0 +1,694 @@
+@use '../../../styles/variables' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $size-sm;
+}
+
+.toggleWrapper {
+  width: 100%;
+}
+
+// Phone frame using SVG mockup
+.phone {
+  width: 280px;
+  height: 570px;
+  position: relative;
+}
+
+.phoneFrame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.screenContent {
+  position: absolute;
+  // Inset to sit inside the SVG phone bezel
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  bottom: 13px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+  border-radius: 35px;
+  z-index: 2;
+}
+
+// Card view
+.cardPreview {
+  padding: $size-xs;
+}
+
+.sectionLabel {
+  font-size: 11px;
+  font-weight: $weight-semibold;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: $size-xxs;
+}
+
+// ─── Product tile card (Weekly / Member-Only) ─────────────────
+.productSectionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: $size-xs;
+}
+
+.productSectionTitle {
+  font-size: 13px;
+  font-weight: $weight-bold;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.productSectionSubtitle {
+  font-size: 9px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.activatingPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: white;
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 9px;
+  font-weight: $weight-medium;
+  color: #444;
+}
+
+.activatingDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+  display: inline-block;
+}
+
+.arrowCircle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.productTileScroll {
+  display: flex;
+  gap: $size-xxs;
+  overflow-x: auto;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.productTile {
+  flex-shrink: 0;
+  width: 110px;
+}
+
+.productTileImage {
+  width: 110px;
+  height: 100px;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.productTileThumb {
+  width: 60px;
+  height: 60px;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: $weight-bold;
+  color: white;
+}
+
+.productTilePlaceholder {
+  width: 60px;
+  height: 60px;
+  border-radius: $radius-sm;
+  background: #ddd;
+}
+
+// Grid layout for product range (multiple SKUs in one tile)
+.productTileImageGrid {
+  width: 110px;
+  min-height: 100px;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 8px;
+}
+
+.gridThumbLayout {
+  display: flex;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 4px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.gridThumb {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: $weight-bold;
+  color: white;
+}
+
+// Fan layout for multi-SKU
+.fanLayout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  height: 90px;
+  overflow: visible;
+}
+
+.fanThumb {
+  width: 44px;
+  height: 56px;
+  border-radius: $radius-sm;
+  object-fit: contain;
+  margin: 0 -4px;
+  transition: transform 0.2s ease;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+  flex-shrink: 0;
+}
+
+.fanThumbFallback {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: $weight-bold;
+  color: white;
+  margin: 0 -4px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+  flex-shrink: 0;
+}
+
+.pointsBadge {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  background: $warning-400;
+  color: #1a1a1a;
+  font-size: 9px;
+  font-weight: $weight-bold;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.pointsBadgeLg {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: $warning-400;
+  color: #1a1a1a;
+  font-size: 12px;
+  font-weight: $weight-bold;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.productTileName {
+  font-size: 10px;
+  font-weight: $weight-medium;
+  color: #1a1a1a;
+  margin-top: 4px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  max-width: 110px;
+}
+
+// ─── Product detail banner ────────────────────────────────────
+.productDetailBanner {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.productDetailThumb {
+  width: 80px;
+  height: 80px;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: $weight-bold;
+  color: white;
+}
+
+// ─── Legacy card styles (kept for detail fallback) ────────────
+.offerCard {
+  background: white;
+  border-radius: $size-xs;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.cardBanner {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $size-xs;
+  position: relative;
+  overflow: hidden;
+}
+
+.bannerText {
+  font-size: 16px;
+  font-weight: $weight-bold;
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.cardBody {
+  padding: $size-xs;
+  display: flex;
+  flex-direction: column;
+  gap: $size-xxxs;
+}
+
+.cardTitle {
+  font-size: 12px;
+  font-weight: $weight-semibold;
+  color: #1a1a1a;
+}
+
+.cardDesc {
+  font-size: 10px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.cardMeta {
+  font-size: 9px;
+  color: #999;
+}
+
+.activateBtn {
+  margin: $size-xxs $size-xs $size-xs;
+  padding: $size-xxs;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: $size-xxs;
+  font-size: 11px;
+  font-weight: $weight-semibold;
+  text-align: center;
+}
+
+// Detail view
+.detailPreview {
+  padding: 0;
+}
+
+.detailBanner {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $size-sm;
+}
+
+.detailBannerText {
+  font-size: 22px;
+  font-weight: $weight-bold;
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.detailBody {
+  padding: $size-xs $size-sm;
+  display: flex;
+  flex-direction: column;
+  gap: $size-xs;
+}
+
+.detailTitle {
+  font-size: 14px;
+  font-weight: $weight-bold;
+  color: #1a1a1a;
+}
+
+.detailDesc {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.detailActivateBtn {
+  padding: $size-xxs $size-sm;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: $size-xxs;
+  font-size: 12px;
+  font-weight: $weight-semibold;
+  text-align: center;
+  width: 100%;
+}
+
+.howItWorks {
+  display: flex;
+  flex-direction: column;
+  gap: $size-xxs;
+}
+
+.howHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: $weight-semibold;
+  color: #1a1a1a;
+}
+
+.step {
+  display: flex;
+  gap: $size-xxs;
+  align-items: flex-start;
+}
+
+.stepIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: $warning-muted;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.stepText {
+  font-size: 10px;
+  color: #444;
+  line-height: 1.4;
+  padding-top: 4px;
+}
+
+.stepTitle {
+  font-weight: $weight-semibold;
+  font-size: 11px;
+  color: #1a1a1a;
+  display: block;
+}
+
+.termsSection {
+  border-top: 1px solid #eee;
+  padding-top: $size-xxs;
+}
+
+.termsTitle {
+  font-size: 10px;
+  font-weight: $weight-semibold;
+  color: #888;
+  margin-bottom: $size-xxxs;
+}
+
+.termsList {
+  font-size: 9px;
+  color: #999;
+  line-height: 1.5;
+  list-style: disc;
+  padding-left: $size-sm;
+}
+
+// JSON dev view
+.jsonView {
+  padding: $size-xxs;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.jsonPre {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 9px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 0;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: #bbb;
+  font-size: 12px;
+  text-align: center;
+  padding: $size-sm;
+}
+
+.rewardBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: $warning-400;
+  color: #1a1a1a;
+  font-size: 10px;
+  font-weight: $weight-bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+// ─── Challenge / Welcome card — warm beige ────────────────────
+.challengeCard {
+  background: #fbedd9;
+  border-radius: $size-xs;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  position: relative;
+}
+
+.challengeCardInner {
+  display: flex;
+  align-items: flex-end;
+  padding: $size-sm $size-xs $size-xs;
+  min-height: 130px;
+  position: relative;
+}
+
+.challengeTextArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+
+.challengeTitle {
+  font-family: 'Cardinel', Georgia, serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: #d4912a;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.challengeTcs {
+  font-size: 9px;
+  color: $content-tertiary;
+  font-style: italic;
+  margin-top: $size-xxs;
+}
+
+.challengeIllustration {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.challengeActivateBtn {
+  position: absolute;
+  top: $size-xxs;
+  right: $size-xxs;
+  padding: 6px $size-xs;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: $radius-sm;
+  font-size: 11px;
+  font-weight: $weight-semibold;
+  z-index: 3;
+}
+
+.challengeCardBelow {
+  padding: $size-xs;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: white;
+}
+
+.challengeHeadline {
+  font-size: 12px;
+  font-weight: $weight-bold;
+  color: #1a1a1a;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.challengeDescription {
+  font-size: 10px;
+  color: #666;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 28px;
+}
+
+// ─── Challenge / Welcome detail banner ────────────────────────
+.challengeDetailBanner {
+  background: #fbedd9;
+  display: flex;
+  align-items: flex-end;
+  padding: $size-md $size-sm $size-sm;
+  min-height: 140px;
+  position: relative;
+}
+
+.challengeDetailActivateBtn {
+  position: absolute;
+  top: $size-xs;
+  right: $size-xs;
+  padding: 6px $size-sm;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: $radius-sm;
+  font-size: 12px;
+  font-weight: $weight-semibold;
+  z-index: 3;
+}
+
+.challengeDetailBannerText {
+  flex: 1;
+  font-family: 'Cardinel', Georgia, serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: #d4912a;
+  text-transform: uppercase;
+  line-height: 1.05;
+  z-index: 2;
+}
+
+.challengeDetailTcs {
+  font-size: 10px;
+  color: $content-tertiary;
+  font-style: italic;
+  margin-top: $size-xxs;
+}
+
+.challengeDetailIllustration {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+// ─── SKU list (detail view) ─────────────────────────────────
+.skuList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid #eee;
+  padding-top: $size-xxs;
+}
+
+.skuListTitle {
+  font-size: 10px;
+  font-weight: $weight-semibold;
+  color: #888;
+  margin-bottom: 2px;
+}
+
+.skuListItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #444;
+  line-height: 1.4;
+}
+
+.skuListDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.skuListImg {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}

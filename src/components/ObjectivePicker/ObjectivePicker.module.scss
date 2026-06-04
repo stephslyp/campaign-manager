@@ -1,0 +1,118 @@
+@use '../../styles/variables' as *;
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $size-xxl;
+  background: $bg-primary;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $size-lg;
+}
+
+.title {
+  font-size: $font-xxl;
+  font-weight: $weight-bold;
+  color: $content-primary;
+  margin-bottom: $size-xxs;
+}
+
+.subtitle {
+  font-size: $font-md;
+  color: $content-secondary;
+  max-width: 480px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $size-sm;
+  max-width: 1080px;
+  width: 100%;
+}
+
+// Responsive: stack to 2 cols on medium, 1 col on small
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 720px;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+}
+
+.card {
+  background: $bg-secondary;
+  border: none;
+  border-radius: $radius-lg;
+  cursor: pointer;
+  transition: background $transition-base;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  position: relative;
+
+  &:hover {
+    background: $bg-tertiary;
+  }
+
+  &:active {
+    background: darken(#f0f0f2, 3%);
+  }
+}
+
+.cardText {
+  padding: $size-page $size-page 0;
+  display: flex;
+  flex-direction: column;
+  gap: $size-xxs;
+  z-index: 1;
+  position: relative;
+}
+
+.cardTitle {
+  font-size: $font-lg;
+  font-weight: $weight-bold;
+  color: $content-primary;
+}
+
+.cardDescription {
+  font-size: $font-sm;
+  color: $content-secondary;
+  line-height: 1.5;
+}
+
+.cardPreview {
+  position: absolute;
+  bottom: $size-sm;
+  right: $size-sm;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  max-height: 45%;
+}
+
+.previewSmall {
+  width: 35%;
+}
+
+.previewLarge {
+  width: 50%;
+}
+
+.cardImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}

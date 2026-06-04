@@ -1,0 +1,286 @@
+@use '../../styles/variables' as *;
+
+.container {
+  min-height: 100vh;
+  background: $bg-secondary;
+}
+
+.topBar {
+  background: $bg-primary;
+  border-bottom: 1px solid $border-light;
+  padding: $size-xs $size-md;
+  display: flex;
+  align-items: center;
+  gap: $size-sm;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.backBtn {
+  display: flex;
+  align-items: center;
+  gap: $size-xxxs;
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  color: $content-secondary;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: $size-xxxs $size-xxs;
+  border-radius: $radius-sm;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $bg-input;
+    color: $content-primary;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.topBarTitle {
+  font-size: $font-md;
+  font-weight: $weight-semibold;
+  color: $content-primary;
+}
+
+.offerTypeBadge {
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  padding: $size-xxxs $size-xxs;
+  border-radius: $radius-sm;
+  margin-left: auto;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: $size-md;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $size-md;
+  align-items: start;
+}
+
+.leftPanel {
+  display: flex;
+  flex-direction: column;
+  gap: $size-sm;
+}
+
+.rightPanel {
+  position: sticky;
+  top: 80px;
+}
+
+.submitBar {
+  display: flex;
+  justify-content: flex-end;
+  gap: $size-xs;
+  padding-top: $size-xxs;
+}
+
+.successOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.successModal {
+  background: white;
+  border-radius: $radius-lg;
+  padding: $size-xxl $size-xxxl;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $size-sm;
+  box-shadow: $shadow-lg;
+}
+
+.successIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: $positive-muted;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.successTitle {
+  font-size: $font-xl;
+  font-weight: $weight-bold;
+  color: $content-primary;
+}
+
+.successDesc {
+  font-size: $font-base;
+  color: $content-secondary;
+}
+
+// CSV import bar
+.csvBar {
+  background: $bg-primary;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $size-xs $size-page;
+  gap: $size-xs;
+}
+
+.csvImportBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: $size-xxs;
+  background: none;
+  border: 1.5px dashed $border-medium;
+  border-radius: $radius-md;
+  padding: $size-xxs $size-sm;
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  color: $accent;
+  cursor: pointer;
+  transition: all $transition-fast;
+  width: 100%;
+  justify-content: center;
+
+  &:hover {
+    border-color: $accent;
+    background: $accent-muted;
+  }
+}
+
+.csvImported {
+  display: flex;
+  align-items: center;
+  gap: $size-xxs;
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  color: $positive;
+}
+
+.csvActions {
+  display: flex;
+  align-items: center;
+  gap: $size-xxxs;
+  flex-shrink: 0;
+}
+
+.csvActionBtn {
+  background: none;
+  border: none;
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  color: $accent;
+  cursor: pointer;
+  padding: $size-xxxs $size-xxs;
+  border-radius: $radius-sm;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: $accent-muted;
+  }
+}
+
+.csvRemoveBtn {
+  background: none;
+  border: none;
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  color: $negative;
+  cursor: pointer;
+  padding: $size-xxxs $size-xxs;
+  border-radius: $radius-sm;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: $negative-muted;
+  }
+}
+
+// Dev mode toggle
+.devToggle {
+  position: fixed;
+  bottom: $size-sm;
+  right: $size-sm;
+  display: flex;
+  align-items: center;
+  gap: $size-xxxs;
+  padding: $size-xxs $size-xs;
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  color: $content-tertiary;
+  background: $bg-primary;
+  border: 1px solid $border-light;
+  border-radius: $radius-pill;
+  cursor: pointer;
+  box-shadow: $shadow-md;
+  z-index: 50;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $content-primary;
+    border-color: $border-medium;
+  }
+
+  &.devToggleActive {
+    background: $content-primary;
+    color: $white;
+    border-color: $content-primary;
+  }
+}
+
+// Imported offers preview
+.importPreview {
+  background: $bg-primary;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.importPreviewTable {
+  width: 100%;
+  font-size: $font-xs;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    font-weight: $weight-semibold;
+    color: $content-tertiary;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: $size-xxs $size-xs;
+    background: $bg-secondary;
+    border-bottom: 1px solid $border-light;
+    position: sticky;
+    top: 0;
+    font-size: 11px;
+  }
+
+  td {
+    padding: $size-xxs $size-xs;
+    color: $content-primary;
+    border-bottom: 1px solid $border-light;
+  }
+
+  code {
+    background: $bg-secondary;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+}

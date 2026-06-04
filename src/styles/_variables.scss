@@ -1,0 +1,110 @@
+// Slyp Design System — Light mode tokens
+
+// Primitives
+$denim-100: #edeffd;
+$denim-200: #e4e7fb;
+$denim-300: #c7cdf7;
+$denim-400: #495de6;
+$denim-500: #4254cf;
+$denim-600: #3a4ab8;
+$denim-700: #3746ad;
+$denim-800: #2c388a;
+$denim-900: #212a67;
+
+$chocolate-100: rgba(32, 32, 32, 0.05);
+$chocolate-200: rgba(32, 32, 32, 0.15);
+$chocolate-300: rgba(32, 32, 32, 0.5);
+$chocolate-400: rgba(32, 32, 32, 0.75);
+$chocolate-500: #202020;
+$chocolate-1000: #0c0c0c;
+
+$caramel-300: #f5f1eb;
+$caramel-400: #ded1be;
+
+$positive-100: #dbf3ef;
+$positive-300: #0cac8c;
+$positive-400: #0d8069;
+
+$negative-100: #ffe2e7;
+$negative-300: #dc2040;
+
+$warning-100: rgba(255, 203, 78, 0.15);
+$warning-300: #ffcb4e;
+$warning-400: #f6bc2f;
+
+$white: #ffffff;
+
+// Semantic tokens
+$accent: $denim-400;
+$accent-muted: $denim-100;
+$accent-hover: $denim-500;
+$accent-active: $denim-600;
+
+$bg-primary: $white;
+$bg-secondary: #f7f7f8;
+$bg-tertiary: #f0f0f2;
+$bg-input: #f5f5f7;
+$bg-overlay: rgba(32, 32, 32, 0.75);
+
+$content-primary: $chocolate-1000;
+$content-secondary: $chocolate-400;
+$content-tertiary: $chocolate-300;
+
+$border-light: $chocolate-100;
+$border-medium: $chocolate-200;
+
+$positive: $positive-300;
+$positive-muted: $positive-100;
+$negative: $negative-300;
+$negative-muted: $negative-100;
+$warning: $warning-400;
+$warning-muted: $warning-100;
+$points-bg: $warning-400;
+
+// Sizing
+$size-xxxs: 4px;
+$size-xxs: 8px;
+$size-xs: 12px;
+$size-sm: 16px;
+$size-page: 20px;
+$size-md: 24px;
+$size-lg: 32px;
+$size-xl: 40px;
+$size-xxl: 48px;
+$size-xxxl: 64px;
+$size-xxxxl: 80px;
+
+// Border radius
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+$radius-pill: 20px;
+$radius-full: 9999px;
+
+// Typography
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+$font-xs: 12px;
+$font-sm: 13px;
+$font-base: 14px;
+$font-md: 15px;
+$font-lg: 18px;
+$font-xl: 22px;
+$font-xxl: 28px;
+
+$weight-regular: 400;
+$weight-medium: 500;
+$weight-semibold: 600;
+$weight-bold: 700;
+
+// Shadows
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.1);
+$shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+
+// Transitions
+$transition-fast: 150ms ease;
+$transition-base: 200ms ease;
+$transition-slow: 300ms ease;

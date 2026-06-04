@@ -1,0 +1,435 @@
+@use '../../../styles/variables' as *;
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $size-xs;
+}
+
+.row {
+  display: flex;
+  gap: $size-xs;
+  align-items: flex-end;
+
+  > * {
+    flex: 1;
+  }
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: $size-xxs;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: $size-xxxs;
+}
+
+.productCard {
+  display: flex;
+  align-items: center;
+  gap: $size-xxs;
+  padding: $size-xxs;
+  border: 1.5px solid $border-light;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $border-medium;
+  }
+
+  &.selected {
+    border-color: $accent;
+    background: $accent-muted;
+  }
+}
+
+.productThumb {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-xs;
+  font-weight: $weight-bold;
+  color: white;
+  flex-shrink: 0;
+}
+
+.productImg {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-sm;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.productInfo {
+  min-width: 0;
+}
+
+.productName {
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  color: $content-primary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.productMeta {
+  font-size: 11px;
+  color: $content-tertiary;
+}
+
+.selectedChipsRow {
+  display: flex;
+  align-items: flex-start;
+  gap: $size-xxs;
+}
+
+.selectedChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $size-xxxs;
+  flex: 1;
+}
+
+.clearAllBtn {
+  background: none;
+  border: none;
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  color: $negative;
+  cursor: pointer;
+  padding: $size-xxxs $size-xxs;
+  border-radius: $radius-sm;
+  transition: background $transition-fast;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &:hover {
+    background: $negative-muted;
+  }
+}
+
+.hint {
+  font-size: $font-xs;
+  color: $content-tertiary;
+  font-style: italic;
+}
+
+.inlineLabel {
+  font-size: $font-sm;
+  color: $content-secondary;
+  white-space: nowrap;
+  align-self: center;
+}
+
+// Fixed title (Challenges)
+.fixedTitleLabel {
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  color: $content-secondary;
+}
+
+.fixedTitleValue {
+  font-size: $font-md;
+  font-weight: $weight-semibold;
+  color: $content-primary;
+  padding: 10px $size-xs;
+  background: $bg-tertiary;
+  border-radius: $radius-sm;
+  border: 1px dashed $border-medium;
+}
+
+// Illustration picker
+.illustrationGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $size-xxs;
+}
+
+.illustrationCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $size-xxxs;
+  padding: $size-xxs;
+  border: 2px solid $border-light;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-fast;
+  background: $bg-primary;
+
+  &:hover {
+    border-color: $border-medium;
+  }
+
+  &.selected {
+    border-color: $accent;
+    background: $accent-muted;
+  }
+}
+
+.illustrationImg {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.illustrationName {
+  font-size: 10px;
+  color: $content-tertiary;
+  text-align: center;
+  font-weight: $weight-medium;
+}
+
+// Segment picker
+.segmentList {
+  display: flex;
+  flex-direction: column;
+  gap: $size-xxs;
+}
+
+.segmentCard {
+  display: flex;
+  align-items: center;
+  gap: $size-xs;
+  padding: $size-xs;
+  border: 1.5px solid $border-light;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $border-medium;
+  }
+
+  &.selected {
+    border-color: $accent;
+    background: $accent-muted;
+  }
+}
+
+.segmentCheck {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1.5px solid $border-medium;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: $accent;
+
+  .selected & {
+    border-color: $accent;
+    background: $accent;
+    color: white;
+  }
+}
+
+.segmentInfo {
+  min-width: 0;
+}
+
+.segmentName {
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  color: $content-primary;
+}
+
+.segmentMeta {
+  font-size: 11px;
+  color: $content-tertiary;
+}
+
+// Activation mode
+.activationRow {
+  display: flex;
+  gap: $size-xs;
+  align-items: center;
+}
+
+// Dynamic title display
+.dynamicTitle {
+  display: flex;
+  align-items: center;
+  gap: $size-xs;
+  padding: $size-xs;
+  background: $bg-tertiary;
+  border-radius: $radius-sm;
+  min-height: 44px;
+}
+
+.dynamicTitleIcon {
+  width: 20px;
+  height: 20px;
+  color: $content-tertiary;
+  flex-shrink: 0;
+}
+
+.dynamicTitleText {
+  font-size: $font-md;
+  font-weight: $weight-semibold;
+  color: $content-primary;
+}
+
+.dynamicTitleHint {
+  font-size: $font-xs;
+  color: $content-tertiary;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+// Label row: label + pill inline
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: $size-xxs;
+}
+
+.fieldLabel {
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  color: $content-secondary;
+}
+
+// "Rewrite this" pill — matches Figma Badges/Pills
+.writeForMePill {
+  display: inline-flex;
+  align-items: center;
+  gap: $size-xxxs;
+  padding: $size-xxxs $size-xxs;
+  font-size: $font-xs;
+  font-weight: $weight-regular;
+  color: $accent;
+  background: $accent-muted;
+  border: none;
+  border-radius: $size-xl;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $denim-200;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+// Generate description button
+.generateBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: $size-xxs $size-xs;
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  color: $accent;
+  background: $accent-muted;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition-fast;
+  align-self: flex-start;
+
+  &:hover {
+    border-color: $accent;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+// ─── CSV import ──────────────────────────────────────────────
+.csvBar {
+  background: $positive-muted;
+  border: 1px solid $positive;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $size-xs $size-sm;
+  gap: $size-xs;
+}
+
+.csvImportBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: $size-xxs;
+  background: none;
+  border: 1.5px dashed $border-medium;
+  border-radius: $radius-md;
+  padding: $size-xxs $size-sm;
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  color: $accent;
+  cursor: pointer;
+  transition: all $transition-fast;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: $size-xs;
+
+  &:hover {
+    border-color: $accent;
+    background: $accent-muted;
+  }
+}
+
+.csvImported {
+  display: flex;
+  align-items: center;
+  gap: $size-xxs;
+  font-size: $font-sm;
+  font-weight: $weight-medium;
+  color: $positive;
+}
+
+.csvActions {
+  display: flex;
+  align-items: center;
+  gap: $size-xxxs;
+  flex-shrink: 0;
+}
+
+.csvActionBtn {
+  background: none;
+  border: none;
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  color: $accent;
+  cursor: pointer;
+  padding: $size-xxxs $size-xxs;
+  border-radius: $radius-sm;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: $accent-muted;
+  }
+}
+
+.csvRemoveBtn {
+  background: none;
+  border: none;
+  font-size: $font-xs;
+  font-weight: $weight-medium;
+  color: $negative;
+  cursor: pointer;
+  padding: $size-xxxs $size-xxs;
+  border-radius: $radius-sm;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: $negative-muted;
+  }
+}
